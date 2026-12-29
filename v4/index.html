@@ -173,7 +173,7 @@ input[type=text][aria-invalid="true"]{border-color:var(--danger)}
 /* intro: numbered lines */
 .intro-l{counter-reset:il;list-style:none;margin:var(--s5) 0 0;padding:0;max-width:60ch}
 .intro-l li{counter-increment:il;position:relative;padding:0 0 0 44px;margin:0 0 var(--s4);line-height:1.5}
-.intro-l li::before{content:counter(il);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;border:1px solid var(--brand-2);color:var(--brand);font:600 .875rem/26px var(--font-ui);text-align:center}
+.intro-l li::before{content:counter(il);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;border:1px solid var(--brand-2);color:var(--brand);font:600 .875rem/27px var(--font-ui);text-align:center}
 
 /* end */
 .end h2{font-size:1.5rem;margin-top:var(--s7)}
@@ -224,7 +224,40 @@ h1.count{font:650 var(--t-small)/1.3 var(--font-ui);letter-spacing:.02em;color:v
 .other[hidden]{display:none}
 .note{margin:var(--s6) 0 0;padding-top:var(--s4);border-top:1px solid var(--line);color:var(--ink-2)}
 .fb textarea{min-height:76px;margin-bottom:0}
-@media (max-width:599px){.wrap{padding-top:var(--s4)}.sit::before{margin:var(--s3) 0}}
+/* shorter question screens: less scroll once the second question opens */
+.wrap{padding-top:var(--s5)}
+.sit{font-size:1.25rem;line-height:1.42;margin:0;max-width:none}
+.sit::before{margin:var(--s3) 0}
+.line{margin-top:var(--s4)}
+.opts{gap:var(--s2);margin-top:var(--s2)}
+.opt{min-height:48px;padding:10px 16px;font-size:1rem;line-height:1.35}
+.opts.tight .opt{min-height:46px;padding:9px 16px}
+.qblock{margin-top:var(--s5)}
+.qblock .line,.topic + .line{margin-top:0}
+.topic{font-size:1.125rem;margin-bottom:2px}
+@media (min-width:700px){.opts.two{grid-template-columns:1fr 1fr}}
+.hdr{padding-top:12px}
+.wrap.ask{padding-top:var(--s3)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
+.top .eyebrow{margin:0}
+.count{flex:none}
+.sit::before{margin:var(--s2) 0 var(--s3)}
+.ask .line{margin-top:var(--s3)}
+.ask .qblock{margin-top:20px}
+.ask .qblock .line{margin-top:0}
+.ask .opt{padding:8px 16px}
+.ask .opts.two .opt{font-size:.95rem;line-height:1.3;padding:6px 14px}
+.ask .opts .opt{min-height:44px}
+/* "Something else": on desktop its box fills the empty cell beside it, so it never opens under the footer */
+.ask .qblock{position:relative}
+@media (min-width:700px){#mindBox{position:absolute;right:0;bottom:0;width:calc(50% - 4px);margin:0}#mindBox label{position:absolute;clip-path:inset(50%)}#mindBox input{height:44px}}
+.hint2{margin-top:2px}
+/* part openers: centered on the screen, numbered instructions */
+.wrap.intro{min-height:calc(100vh - var(--ftr-h,80px) - 150px);align-items:center;text-align:center}
+.intro .intro-l{display:inline-block;text-align:left;max-width:31em;margin-top:var(--s6);font-size:1.125rem}
+.intro .intro-l li:last-child{margin-bottom:0}
+.intro-f{margin:var(--s5) 0 0;color:var(--ink-2)}
+@media (max-width:599px){.wrap{padding-top:var(--s4)}.sit{font-size:1.1875rem}}
 </style>
 </head>
 <body>
@@ -236,11 +269,11 @@ h1.count{font:650 var(--t-small)/1.3 var(--font-ui);letter-spacing:.02em;color:v
   <div class="nav"><button type="button" class="btn secondary" id="back">Back</button><span class="lbl" id="lbl"></span><button type="button" class="btn primary" id="next">Next</button></div>
 </footer>
 <div id="live" class="sr-only" aria-live="polite"></div>
-<script>var CFG = {"version":"V4","title":"Activate Edge Leadership Profile","copy":{"welcome_head":"How you lead when work is changing","welcome_body":["You'll see 15 short situations that come up when the way a company works is changing. For some, you'll say what you'd do first. For others, you'll choose the strongest next step.","It takes about 20 minutes. There are no trick questions, and every choice is one that thoughtful people sometimes make."],"privacy_head":"Who sees your answers","privacy_body":["Activate Edge sees your individual answers and uses them to prepare a one-on-one conversation with you.","If you're taking this through your company, the people who arranged it see only a combined view of the team, not your individual answers. In pair coaching, you may be asked to share some of what you learn with your partner.","Your answers are stored privately by Activate Edge, using Google. Questions? Email info@activateedge.com."],"consent":"I understand how my answers will be saved and used.","role_head":"First, a little about your role","role_hint":"If two fit, choose the one closest to most of your work.","role_note":"Some situations mention your team or your group. If no one reports to you, think of the people whose work you guide.","intro1_head":"Part 1: What you'd do","intro1_body":["Seven moments, two quick questions each.","Go with your first reaction. If you've been in a moment like this, choose what's closest to what you did, not what you wish you'd done."],"q_first":"What would you do first?","q_mind":"Which of these would be on your mind most?","something_else":"Something else","intro2_head":"Part 2: The strongest next step","intro2_body":["Eight new situations. This time, choose the step you think is strongest, even if it isn't what you'd usually do.","After each one, you'll see a related skill. Say where you are with it in your own work."],"q_strong":"Which is the strongest next step?","q_status":"Where are you with this in your own work today? Choose the one that fits best.","last_head":"One look back","last_q":"Of the seven moments you just answered, which one would you most like to handle differently next time?","last_hint":"Your answer gives us a place to start when we talk with you.","last_none":"None of them right now","final_head":"That's everything","end_head":"Thank you. Your answers are saved.","end_body":["There's nothing more to do today. Activate Edge will be in touch about next steps.","Questions? Email info@activateedge.com."],"fb_label":"Any comments on this question? (optional)","last_none_id":"x430ef49ab"},"endpoint":"https://script.google.com/macros/s/AKfycbwnbD4u7Exlzhzy7oEMiNCM-BIfE0vRefEI1cu-OaC_ucRgBlE4LZYWOyMFFvC2mUm6/exec","role":[{"code":"lead","q":"What do you lead today?","options":[{"id":"x3ed540106","t":"My own work, or work I share with a few others"},{"id":"xe4833b98d","t":"Work across many teams, without managing them"},{"id":"xfffdb7de4","t":"One team"},{"id":"x68b766dbd","t":"Several teams, through their managers"},{"id":"x33212e324","t":"A whole function or portfolio, as one of several executives"},{"id":"xfc02951ca","t":"All of product or technology for the company"}]},{"code":"work","q":"Which is closest to your work?","options":[{"id":"xcca903cc8","t":"Product"},{"id":"x5f435a498","t":"Engineering"},{"id":"x3dce3a5cd","t":"Design or research"},{"id":"x873adc5a9","t":"Data or analytics"},{"id":"x20f44dcc7","t":"Something else"}],"other":"x20f44dcc7"}]};</script>
+<script>var CFG = {"version":"V4","title":"Activate Edge Leadership Profile","copy":{"welcome_head":"Your leadership in real situations","welcome_body":["You'll see 15 short situations that come up when the way a company works is changing. For some, you'll say what you'd do first. For others, you'll choose the strongest next step.","It takes about 20 minutes. This isn't pass or fail. Most situations have more than one reasonable answer, so go with the one that seems best to you."],"privacy_head":"Who sees your answers","privacy_body":["Activate Edge sees your individual answers and uses them to prepare a one-on-one conversation with you.","If you're taking this through your company, the people who arranged it see only a combined view of the team, not your individual answers. In pair coaching, you may be asked to share some of what you learn with your partner.","Your answers are stored privately by Activate Edge, using Google. Questions? Email info@activateedge.com."],"consent":"I understand how my answers will be saved and used.","role_head":"First, a little about your role","role_hint":"If two seem to fit, choose the one closest to most of your work.","role_note":"Some situations mention your team. If no one reports to you, think of the people whose work you guide.","intro1_head":"In the moment","intro1_body":["Read a short situation. There are seven.","Choose what you'd do first. If you've been in a moment like it, choose what's closest to what you actually did.","Then choose what would concern you most."],"q_first":"What would you do first?","q_mind":"In that moment, what would concern you most?","something_else":"Something else","intro2_head":"Making the call","intro2_body":["Read a new situation. There are eight.","Choose the step you think is strongest, even if it isn't what you'd usually do.","Then tell us how the skill behind it usually goes in your own work."],"q_strong":"Which is the strongest next step?","q_status":"How does this usually go in your own work?","last_head":"One look back","last_q":"Of the seven moments you just answered, which one would you most like to handle differently next time?","last_hint":"Your answer gives us a place to start when we talk with you.","last_none":"None of them right now","final_head":"That's everything","end_head":"Thank you. Your answers are saved.","end_body":["There's nothing more to do today. Activate Edge will be in touch about next steps.","Questions? Email info@activateedge.com."],"fb_label":"Any comments on this question? (optional)","last_none_id":"x430ef49ab","intro1_foot":"Go with your first reaction.","intro2_foot":"Take a moment to weigh each one.","mind_other":"What would concern you most? (optional)","final_q":"Is there anything else you'd like to share that would help your coaching conversation? (optional)"},"endpoint":"https://script.google.com/macros/s/AKfycbwnbD4u7Exlzhzy7oEMiNCM-BIfE0vRefEI1cu-OaC_ucRgBlE4LZYWOyMFFvC2mUm6/exec","role":[{"code":"lead","q":"What do you lead today?","options":[{"id":"x3ed540106","t":"My own work, or work I share with a few others"},{"id":"xe4833b98d","t":"Work across many teams, without managing them"},{"id":"xfffdb7de4","t":"One team"},{"id":"x68b766dbd","t":"Several teams, through their managers"},{"id":"x33212e324","t":"A whole function or portfolio, as one of several executives"},{"id":"xfc02951ca","t":"All of product or technology for the company"}]},{"code":"work","q":"Which function is closest to yours?","options":[{"id":"xcca903cc8","t":"Product"},{"id":"x5f435a498","t":"Engineering"},{"id":"x3dce3a5cd","t":"Design or research"},{"id":"x873adc5a9","t":"Data or analytics"},{"id":"x89d5d5df2","t":"Program or delivery management"},{"id":"x236576f0a","t":"Quality or testing"},{"id":"x91bd992f1","t":"Operations"},{"id":"x20f44dcc7","t":"Something else"}],"other":"x20f44dcc7"}]};</script>
 <script>
 (function () {
   'use strict';
-  var STORE = 'ae-v4', STORE_VER = 1, MAX_AGE = 7 * 24 * 3600 * 1000;
+  var STORE = 'ae-v4', STORE_VER = 2, MAX_AGE = 7 * 24 * 3600 * 1000;
   var C = CFG.copy;
   var params = new URLSearchParams(location.search);
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -307,7 +340,7 @@ h1.count{font:650 var(--t-small)/1.3 var(--font-ui);letter-spacing:.02em;color:v
   }
   var ERR = '<div class="err" id="err" role="alert" hidden></div>';
   function question(sc, title, body) {
-    return '<div class="wrap"><section class="main"><p class="eyebrow">' + esc(title) + '</p><h1 class="count" tabindex="-1">' + sc.n + ' of ' + sc.of + '</h1>' + ERR + '<div class="sit">' + esc(sc.x.stem) + '</div>' + body + '</section>' + comment(sc.id) + '</div>';
+    return '<div class="wrap ask"><section class="main"><div class="top"><p class="eyebrow">' + esc(title) + '</p><h1 class="count" tabindex="-1">' + sc.n + ' of ' + sc.of + '</h1></div>' + ERR + '<div class="sit">' + esc(sc.x.stem) + '</div>' + body + '</section>' + comment(sc.id) + '</div>';
   }
 
   function render(sc) {
@@ -321,26 +354,28 @@ h1.count{font:650 var(--t-small)/1.3 var(--font-ui);letter-spacing:.02em;color:v
       case 'role':
         a = '<div class="wrap"><section class="main"><h1 tabindex="-1">' + esc(C.role_head) + '</h1>' + ERR;
         CFG.role.forEach(function (r) {
-          a += '<div class="field">' + group('role_' + r.code, line(r.q) + (r.code === 'lead' ? '<span class="hint">' + esc(C.role_hint) + '</span>' : ''), r.options, S.role[r.code]) + '</div>';
+          a += '<div class="field">' + group('role_' + r.code, line(r.q) + (r.code === 'lead' ? '<span class="hint">' + esc(C.role_hint) + '</span><span class="hint hint2">' + esc(C.role_note) + '</span>' : ''), r.options, S.role[r.code], r.code === 'work' ? 'tight two' : 'tight') + '</div>';
           if (r.code === 'work') a += '<div class="other" id="otherBox"' + (S.role.work === r.other ? '' : ' hidden') + '><label class="fl" for="workOther">What is your work? (optional)</label><input type="text" id="workOther" maxlength="200" value="' + esc(S.workOther) + '"></div>';
         });
-        return a + '<p class="note">' + esc(C.role_note) + '</p></section></div>';
+        return a + '</section></div>';
       case 'intro':
-        return '<div class="wrap"><section class="main"><h1 class="display" tabindex="-1">' + esc(C['intro' + sc.part + '_head']) + '</h1>' + paras(C['intro' + sc.part + '_body'], 'lead') + '</section></div>';
+        return '<div class="wrap intro"><section class="main"><p class="eyebrow">Part ' + sc.part + ' of 2</p><h1 class="display" tabindex="-1">' + esc(C['intro' + sc.part + '_head']) + '</h1><ol class="intro-l">' +
+          C['intro' + sc.part + '_body'].map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol><p class="intro-f">' + esc(C['intro' + sc.part + '_foot']) + '</p></section></div>';
       case 'M':
         a = S.M[sc.id] || {};
-        return question(sc, C.intro1_head, group('first', line(C.q_first), sc.x.opts, a.first) +
-          '<div class="qblock" id="qblock"' + (a.first ? '' : ' hidden') + '>' + group('mind', line(C.q_mind), sc.x.minds, a.mind, 'tight') + '</div>');
+        return question(sc, 'Part 1: ' + C.intro1_head, group('first', line(C.q_first), sc.x.opts, a.first) +
+          '<div class="qblock" id="qblock"' + (a.first ? '' : ' hidden') + '>' + group('mind', line(C.q_mind), sc.x.minds, a.mind, 'tight two') +
+          '<div class="other" id="mindBox"' + (a.mind === otherMind(sc.x) ? '' : ' hidden') + '><label class="fl" for="mindOther">' + esc(C.mind_other) + '</label><input type="text" id="mindOther" maxlength="200" placeholder="' + esc(C.mind_other) + '" value="' + esc(a.other || '') + '"></div></div>');
       case 'K':
         a = S.K[sc.id] || {};
-        return question(sc, C.intro2_head, group('pick', line(C.q_strong), sc.x.opts, a.pick) +
-          '<div class="qblock" id="qblock"' + (a.pick ? '' : ' hidden') + '>' + group('status', '<span class="topic">' + esc(sc.x.followup) + '</span>' + line(C.q_status), S.items.status, a.status, 'tight') + '</div>');
+        return question(sc, 'Part 2: ' + C.intro2_head, group('pick', line(C.q_strong), sc.x.opts, a.pick) +
+          '<div class="qblock" id="qblock"' + (a.pick ? '' : ' hidden') + '>' + group('status', '<span class="topic">' + esc(sc.x.followup) + '</span>' + line(C.q_status), S.items.status, a.status, 'tight two') + '</div>');
       case 'last':
         return '<div class="wrap"><section class="main"><h1 tabindex="-1">' + esc(C.last_head) + '</h1>' + ERR +
           group('last', line(C.last_q) + '<span class="hint">' + esc(C.last_hint) + '</span>', S.items.moments.map(function (m) { return { id: m.id, t: m.label }; }).concat([{ id: C.last_none_id, t: C.last_none }]), S.last, 'tight') + '</section></div>';
       case 'final':
         return '<div class="wrap"><section class="main"><h1 tabindex="-1">' + esc(C.final_head) + '</h1>' + ERR +
-          '<div class="field"><label class="fl" for="anything">Anything else you’d like to say? (optional)</label><textarea id="anything" rows="4" maxlength="4000">' + esc(S.anything) + '</textarea></div></section></div>';
+          '<div class="field"><label class="fl" for="anything">' + esc(C.final_q) + '</label><textarea id="anything" rows="4" maxlength="4000">' + esc(S.anything) + '</textarea></div></section></div>';
       case 'end':
         return '<div class="wrap end"><section class="main"><p class="eyebrow">' + esc(CFG.title) + '</p><h1 class="display" tabindex="-1">' + esc(C.end_head) + '</h1>' + paras(C.end_body, 'lead') + '</section></div>';
     }
@@ -397,7 +432,7 @@ h1.count{font:650 var(--t-small)/1.3 var(--font-ui);letter-spacing:.02em;color:v
     if (t.type === 'radio') {
       if (t.name.indexOf('role_') === 0) {
         S.role[t.name.slice(5)] = t.value;
-        if (t.name === 'role_work') document.getElementById('otherBox').hidden = t.value !== workRole().other;
+        if (t.name === 'role_work') box('otherBox', t.value === workRole().other);
       }
       else if (t.name === 'last') S.last = t.value;
       else {
@@ -406,6 +441,7 @@ h1.count{font:650 var(--t-small)/1.3 var(--font-ui);letter-spacing:.02em;color:v
         if ((t.name === 'pick' || t.name === 'first') && !a.initial) a.initial = t.value;
         a[t.name] = t.value;
         if (t.name === 'pick' || t.name === 'first') document.getElementById('qblock').hidden = false;
+        if (t.name === 'mind') box('mindBox', t.value === otherMind(sc.x));
       }
       var fs = t.closest('fieldset');
       fs.querySelectorAll('input').forEach(function (i) { i.closest('label').classList.toggle('is-sel', i.checked); });
@@ -421,10 +457,13 @@ h1.count{font:650 var(--t-small)/1.3 var(--font-ui);letter-spacing:.02em;color:v
     if (t.id === 'name') { S.name = t.value; if (t.value.trim()) { t.removeAttribute('aria-invalid'); hideErr(); } }
     else if (t.id === 'anything') S.anything = t.value;
     else if (t.id === 'workOther') S.workOther = t.value;
+    else if (t.id === 'mindOther') S.M[S.screen].other = t.value;
     else if (t.dataset && t.dataset.fb) S.fb[t.dataset.fb] = t.value;
     else return;
     save();
   });
+  function box(id, on) { var e = document.getElementById(id); if (on) e.hidden = false; e.style.visibility = on ? '' : 'hidden'; }   // keeps its space, so nothing jumps
+  function otherMind(m) { return m.minds[m.minds.length - 1].id; }   // "Something else" is always last
   function workRole() { return CFG.role.filter(function (r) { return r.code === 'work'; })[0]; }
 
   function showErr(msg) { var e = document.getElementById('err'); if (!e) return; e.innerHTML = '<i aria-hidden="true">!</i><span>' + esc(msg) + '</span>'; e.style.visibility = ''; e.hidden = false; }
